@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid">
+  <article class="card">
+    <h2>Preisparameter (manuell)</h2>
+    <form method="post" action="{{ url_for('update_prices') }}">
+      <label>Verbrauchspreis (€/kWh)
+        <input type="text" name="price_consumption" value="{{ user['price_consumption'] or 0 }}">
+      </label>
+      <label>Einspeisevergütung (€/kWh)
+        <input type="text" name="price_feedin" value="{{ user['price_feedin'] or 0 }}">
+      </label>
+      <button type="submit">Speichern</button>
+    </form>
+  </article>
+
+  <article class="card">
+    <h2>ORDS-Zeitreihendaten importieren</h2>
+    <form method="post" action="{{ url_for('import_ords') }}">
+      <label>ORDS-Endpunkt
+        <input type="url" name="endpoint" placeholder="https://.../ords/..." required>
+      </label>
+      <label>Bearer Token (optional)
+        <input type="text" name="auth_token">
+      </label>
+      <button type="submit">Import starten</button>
+    </form>
+    <small>Erwartete Felder je Datensatz: timestamp/ts, consumption_kwh, feedin_kwh.</small>
+  </article>
+
+  <article class="card metrics">
+    <h2>Auswertung</h2>
+    <p>Gesamtverbrauch: <strong>{{ '%.3f'|format(total_consumption) }} kWh</strong></p>
+    <p>Gesamteinspeisung: <strong>{{ '%.3f'|format(total_feedin) }} kWh</strong></p>
+    <p>Verbrauchskosten: <strong>{{ '%.2f'|format(cost) }} €</strong></p>
+    <p>Einspeiseumsatz: <strong>{{ '%.2f'|format(revenue) }} €</strong></p>
+  </article>
+</section>
+
+<section class="card">
+  <h2>Letzte Zeitreihenwerte</h2>
+  <table>
+    <thead>
+      <tr><th>Zeitpunkt</th><th>Verbrauch (kWh)</th><th>Einspeisung (kWh)</th><th>Quelle</th></tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row['ts'] }}</td>
+        <td>{{ '%.4f'|format(row['consumption_kwh']) }}</td>
+        <td>{{ '%.4f'|format(row['feedin_kwh']) }}</td>
+        <td>{{ row['source'] }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">Keine Daten vorhanden.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

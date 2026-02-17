@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h2>Registrierung</h2>
+  <form method="post">
+    <label>E-Mail <input type="email" name="email" required></label>
+    <label>Passwort <input type="password" name="password" required minlength="10"></label>
+    <button type="submit">Konto erstellen</button>
+  </form>
+</section>
+{% endblock %}
