@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h2>2FA bestätigen</h2>
+  <form method="post">
+    <label>Einmalcode <input type="text" pattern="[0-9]{6}" name="code" required></label>
+    <button type="submit">Bestätigen</button>
+  </form>
+</section>
+{% endblock %}

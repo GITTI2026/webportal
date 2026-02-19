@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h2>2-Faktor-Authentifizierung einrichten</h2>
+  <p>Hinterlegen Sie folgenden Secret-Key in Ihrer Authenticator-App (z. B. Aegis, Google Authenticator, FreeOTP):</p>
+  <pre>{{ secret }}</pre>
+  <p>Alternativ otpauth-URI:</p>
+  <textarea rows="3" readonly>{{ otpauth }}</textarea>
+  <p>Nach dem Hinterlegen bitte Code bestätigen:</p>
+  <a class="button" href="{{ url_for('verify_2fa') }}">2FA-Code prüfen</a>
+</section>
+{% endblock %}
